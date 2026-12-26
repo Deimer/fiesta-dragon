@@ -26,8 +26,8 @@
 @layer components {
   .invitado { font-family: var(--font-pincel); font-size: clamp(3rem, 13.6vw, 6rem); line-height: 1; text-shadow: .035em .035em 0 #f7b27c; }
   .nombre {
-    font-family: var(--font-nombre); font-size: clamp(5.6rem, 29vw, 11rem); line-height: .95; color: var(--color-amarillo);
-    -webkit-text-stroke: .1em var(--color-marino); paint-order: stroke fill; transform: rotate(-3deg);
+    font-family: var(--font-nombre); font-size: clamp(4rem, 22vw, 8rem); line-height: .95; color: var(--color-amarillo);
+    -webkit-text-stroke: .1em var(--color-marino); paint-order: stroke fill; transform: skew(-7deg);
   }
   .boton {
     display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.5rem; padding: .6rem 1.6rem;
@@ -44,9 +44,6 @@
   .entra-nombre { animation: aparecer .6s cubic-bezier(.2, 1.5, .4, 1) both; }
   .flota { animation: flotar 2.4s ease-in-out 4 alternate; }
   .flota-2 { animation-delay: .5s; }
-  .salta-1, .salta-2 { transform-box: fill-box; transform-origin: 50% 100%; animation: saltar .5s .5s ease-out 2; }
-  .salta-2 { animation-delay: .7s; }
 }
-@keyframes aparecer { from { transform: rotate(-3deg) scale(.3); } }
+@keyframes aparecer { from { transform: skew(-7deg) scale(.3); } }
 @keyframes flotar { to { transform: translateY(-14px); } }
-@keyframes saltar { 0%, 100% { transform: none; } 45% { transform: translateY(-34px); } }

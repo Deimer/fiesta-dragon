@@ -5,7 +5,7 @@ import sharp from 'sharp';
 import wawoff2 from 'wawoff2';
 import { datos } from '../lib/fiesta';
 import { banderines, color, confeti } from '../ilustraciones/fiesta';
-import { fondoEscena, ninos } from '../ilustraciones/escena';
+import { fondoEscena } from '../ilustraciones/escena';
 
 const require = createRequire(`${process.cwd()}/package.json`);
 
@@ -14,8 +14,8 @@ const fuente = async (archivo: string) => {
   return opentype.parse(new Uint8Array(ttf).buffer);
 };
 
-const cara = async (archivo: string) =>
-  `data:image/png;base64,${(await sharp(`src/assets/ninos/${archivo}`).png().toBuffer()).toString('base64')}`;
+const personajes = async () =>
+  `data:image/png;base64,${(await sharp(`src/assets/ninos/noah.webp`).png().toBuffer()).toString('base64')}`;
 
 export const GET = async () => {
   const pincel = await fuente('@fontsource/caveat-brush/files/caveat-brush-latin-400-normal.woff2');
@@ -39,8 +39,7 @@ export const GET = async () => {
     <path d="${texto(cuerpo, fecha, 290, 528, 36, 490)}${texto(cuerpo, datos.hora, 290, 576, 36, 490)}" fill="${color.marino}"/>
     <g transform="translate(555 118) scale(.63)">
       ${fondoEscena}
-      <path d="${texto(nombre, String(datos.edad), 500, 330, 330, 300)}" fill="${color.rojo}" stroke="${color.marino}" stroke-width="26" stroke-linejoin="round" paint-order="stroke"/>
-      ${ninos(await cara('sonrie.webp'), await cara('rie.webp'))}
+      <image href="${await personajes()}" x="88" y="0" width="824" height="824"/>
     </g>
   </svg>`;
   const imagen = await sharp(Buffer.from(svg)).jpeg({ quality: 86 }).toBuffer();

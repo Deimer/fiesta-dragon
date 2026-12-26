@@ -3,9 +3,8 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { datos, ruta } from '../lib/fiesta';
-import { banderines, confeti, estrella, ninoPulgar, ninoSaluda } from '../ilustraciones/fiesta';
-import rie from '../assets/ninos/rie.webp?url';
-import sonrie from '../assets/ninos/sonrie.webp?url';
+import { banderines, confeti, estrella } from '../ilustraciones/fiesta';
+import noah from '../assets/ninos/noah.webp?url';
 import { fondoEscena, globosDerecha, globosIzquierda } from '../ilustraciones/escena';
 
 const archivos = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.{jpg,jpeg,png,webp}', { eager: true });
@@ -30,20 +29,18 @@ const unidades = [['dias', 'días'], ['horas', 'horas'], ['minutos', 'min'], ['s
       <div class="relative mx-auto max-w-3xl px-5 text-center">
         <h1 class="mt-3 md:mt-0">
           <span class="invitado block">¡Estás invitado!</span>
-          <span class="mt-2 block text-lg font-bold text-naranja md:text-2xl">a la fiesta de {datos.edad} años de</span>
+          <span class="mt-2 block text-base font-bold uppercase tracking-wider text-naranja md:text-2xl">Fiesta de {datos.edad} años de</span>
           <span class="nombre entra-nombre mt-3 block">{datos.nombre}</span>
         </h1>
-        <div class="mx-auto mt-7 grid max-w-lg grid-cols-2 items-center text-left font-bold md:text-xl">
+        <div class="mx-auto mt-5 grid text-sm uppercase max-w-lg grid-cols-2 items-center text-left font-bold md:text-xl">
           <p class="pr-4 text-right leading-snug first-letter:uppercase">{diaSemana}<br />{resto}</p>
           <p class="divisor py-1 pl-4 leading-snug">{datos.hora}<br />{datos.lugar}</p>
         </div>
       </div>
 
-      <svg class="relative mx-auto mt-2 block h-auto w-[112%] max-w-3xl -translate-x-[5.4%] overflow-visible md:w-full md:translate-x-0" viewBox="0 0 1000 800" aria-hidden="true">
+      <svg class="relative mx-auto mt-2 block h-auto w-full max-w-xl overflow-visible" viewBox="0 0 1000 800" aria-hidden="true">
         <Fragment set:html={fondoEscena} />
-        <text x="500" y="330" text-anchor="middle" font-family="Lilita One" font-size={datos.edad > 9 ? 230 : 330} fill="#e4473b" stroke="#16264f" stroke-width="26" stroke-linejoin="round" paint-order="stroke">{datos.edad}</text>
-        <g transform="translate(75 122) scale(1.04)"><g class="salta-1" set:html={ninoPulgar(sonrie)} /></g>
-        <g transform="translate(517 122) scale(1.04)"><g class="salta-2" set:html={ninoSaluda(rie)} /></g>
+        <image href={noah} x="88" y="0" width="824" height="824" />
       </svg>
 
       <div class="relative mx-auto mt-6 max-w-md px-5 text-center">
