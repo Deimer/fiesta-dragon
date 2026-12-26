@@ -1,0 +1,166 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { datos, ruta } from '../lib/fiesta';
+import { destello, dragon, rayos } from '../ilustraciones/dragon';
+
+const archivos = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.{jpg,jpeg,png,webp}', { eager: true });
+const fotos = datos.fotos.map((foto) => {
+  const modulo = archivos[`../assets/fotos/${foto.archivo}`];
+  if (!modulo) throw new Error(`No encontré la foto "${foto.archivo}" en src/assets/fotos.`);
+  return { ...foto, src: modulo.default };
+});
+const unidades = [['dias', 'días'], ['horas', 'horas'], ['minutos', 'min'], ['segundos', 'seg']];
+---
+<Base>
+  <main>
+    <section class="relative overflow-hidden bg-energia">
+      <svg class="absolute top-0 left-0 h-full w-full max-w-none md:w-[150%]" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d={rayos(500, 500, 1100)} fill="#ffee9c" />
+      </svg>
+      <div class="relative mx-auto grid max-w-6xl items-center gap-2 px-5 pt-8 pb-14 md:grid-cols-2 md:gap-8 md:py-16">
+        <div class="contents md:block">
+          <h1 class="text-center text-[clamp(2.9rem,14vw,5.5rem)] md:text-left md:text-[clamp(3.5rem,7vw,6rem)]">
+            ¡{datos.nombre} cumple {datos.edad} años!
+          </h1>
+          <div class="order-last mt-4 text-center md:mt-8 md:text-left">
+            <p class="mb-5 text-2xl leading-snug font-bold">
+              <span class="inline-block first-letter:uppercase">{datos.dia}</span><br />{datos.hora}
+            </p>
+            <a class="boton bg-violeta text-white" href="#confirmar">Confirmar asistencia</a>
+          </div>
+        </div>
+        <div class="relative mx-auto aspect-square w-full max-w-[21rem] md:max-w-[33rem]" aria-hidden="true">
+          <svg class="entra-destello absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 500 500">
+            <path d={destello(250, 250, 268, 200)} fill="#fff" stroke="#1e1245" stroke-width="8" stroke-linejoin="round" />
+          </svg>
+          <svg class="entra-edad absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 500 500">
+            <text class="edad" x="165" y="365" text-anchor="middle" font-size={datos.edad > 9 ? 230 : 350} fill="#ff3d5e" stroke="#1e1245" stroke-width="10" stroke-linejoin="round">{datos.edad}</text>
+          </svg>
+          <svg class="entra-dragon absolute right-[-3%] bottom-[2%] h-auto w-[68%] overflow-visible" viewBox="0 0 440 480" set:html={dragon} />
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y-[6px] border-tinta bg-violeta px-5 py-10 text-center text-white" id="cuenta" data-inicio={datos.inicioMs} data-fin={datos.finMs}>
+      <h2 class="text-3xl md:text-4xl" id="cuenta-titulo">Faltan</h2>
+      <div class="mx-auto mt-5 grid max-w-2xl grid-cols-4 gap-2" id="cuenta-numeros" role="timer" aria-labelledby="cuenta-titulo">
+        {unidades.map(([id, nombre]) => (
+          <div>
+            <span class="block font-titulo text-[clamp(2.4rem,11vw,5rem)] leading-none text-energia tabular-nums" data-unidad={id}>--</span>
+            <span class="mt-1 block font-bold">{nombre}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="bg-tinta">
+      <div class="grid gap-[6px] md:grid-cols-[1.1fr_1fr]">
+        <div class="bg-turquesa px-6 py-10 md:px-12 md:py-14">
+          <h2 class="text-4xl md:text-5xl">Cuándo</h2>
+          <p class="mt-4 text-2xl leading-snug font-bold"><span class="inline-block first-letter:uppercase">{datos.dia}</span><br />{datos.hora}</p>
+          <p class="mt-6 mb-3 font-bold">Agrégalo a tu calendario</p>
+          <div class="flex flex-wrap gap-4">
+            <a class="boton bg-white" href={datos.google} target="_blank" rel="noopener noreferrer">Google Calendar</a>
+            <a class="boton bg-white" href={ruta('invitacion.ics')} download="invitacion.ics">iPhone y otros</a>
+          </div>
+        </div>
+        <div class="bg-cielo px-6 py-10 md:px-12 md:py-14">
+          <h2 class="text-4xl md:text-5xl">Dónde</h2>
+          <p class="mt-4 text-2xl leading-snug font-bold">{datos.lugar}</p>
+          {datos.notaLugar && <p class="mt-2 max-w-sm">{datos.notaLugar}</p>}
+          {datos.mapa && <a class="boton mt-6 bg-energia" href={datos.mapa} target="_blank" rel="noopener noreferrer">Cómo llegar</a>}
+        </div>
+        {datos.queLlevar.length > 0 && (
+          <div class="bg-white px-6 py-10 md:col-span-2 md:px-12 md:py-14">
+            <h2 class="text-4xl md:text-5xl">Qué llevar</h2>
+            <ul class="mt-5 grid gap-3 text-xl md:grid-cols-2">
+              {datos.queLlevar.map((cosa) => (
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-7 w-7 shrink-0" viewBox="0 0 100 100" aria-hidden="true">
+                    <path d={destello(50, 50, 48, 26, 8)} fill="#ff3d5e" stroke="#1e1245" stroke-width="7" stroke-linejoin="round" />
+                  </svg>
+                  {cosa}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    {fotos.length > 0 && (
+      <section class="border-t-[6px] border-tinta bg-tinta">
+        <h2 class="bg-cielo px-6 py-8 text-4xl md:px-12">Fotos</h2>
+        <div class="mt-[6px] grid grid-cols-2 gap-[6px] md:grid-cols-3">
+          {fotos.map((foto) => (
+            <Image class="aspect-square w-full object-cover" src={foto.src} alt={foto.descripcion} width={800} height={800} fit="cover" widths={[400, 800]} sizes="(min-width: 768px) 33vw, 50vw" />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="border-t-[6px] border-tinta bg-energia px-5 py-12 md:py-16" id="confirmar">
+      <form class="mx-auto max-w-lg" id="formulario" data-whatsapp={datos.whatsapp} data-titulo={datos.titulo}>
+        <h2 class="text-4xl md:text-5xl">¿Vienes a la fiesta?</h2>
+        <p class="mt-3 mb-6">
+          {datos.limite && <strong>Confirma hasta el {datos.limite}. </strong>}
+          Escribe tus datos y se abrirá WhatsApp con el mensaje listo para enviar.
+        </p>
+        <label class="mb-1 block font-bold" for="invitado">Nombre del invitado</label>
+        <input class="campo mb-5" id="invitado" name="invitado" type="text" autocomplete="name" maxlength="60" required />
+        <label class="mb-1 block font-bold" for="cuantos">¿Cuántos asisten en total?</label>
+        <input class="campo mb-7" id="cuantos" name="cuantos" type="number" inputmode="numeric" min="1" max="20" value="2" required />
+        <button class="boton w-full bg-[#0b7541] text-xl text-white" type="submit">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20l1.3-4.4A8.3 8.3 0 1 1 8.6 19z" /><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" /></svg>
+          Confirmar por WhatsApp
+        </button>
+        <noscript><p class="mt-5"><a class="font-bold underline" href={`https://wa.me/${datos.whatsapp}`}>Escríbenos por WhatsApp para confirmar</a></p></noscript>
+      </form>
+    </section>
+  </main>
+</Base>
+
+<script>
+  const cuenta = document.querySelector<HTMLElement>('#cuenta')!;
+  const titulo = document.querySelector<HTMLElement>('#cuenta-titulo')!;
+  const numeros = document.querySelector<HTMLElement>('#cuenta-numeros')!;
+  const inicio = Number(cuenta.dataset.inicio);
+  const fin = Number(cuenta.dataset.fin);
+  const diaEn = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' });
+
+  const actualizar = () => {
+    const ahora = Date.now();
+    const esHoy = diaEn.format(ahora) === diaEn.format(inicio);
+    if (ahora > fin || esHoy) {
+      titulo.textContent = ahora > fin ? '¡Gracias por celebrar con nosotros!' : '¡Hoy es la fiesta!';
+      numeros.hidden = true;
+      numeros.style.display = 'none';
+      return;
+    }
+    const s = Math.max(0, Math.floor((inicio - ahora) / 1000));
+    const valores: Record<string, number> = {
+      dias: Math.floor(s / 86400),
+      horas: Math.floor(s / 3600) % 24,
+      minutos: Math.floor(s / 60) % 60,
+      segundos: s % 60,
+    };
+    numeros.querySelectorAll<HTMLElement>('[data-unidad]').forEach((el) => {
+      el.textContent = String(valores[el.dataset.unidad!]);
+    });
+  };
+  actualizar();
+  setInterval(actualizar, 1000);
+
+  const formulario = document.querySelector<HTMLFormElement>('#formulario')!;
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const campos = new FormData(formulario);
+    const nombre = String(campos.get('invitado')).trim();
+    const cuantos = Number(campos.get('cuantos'));
+    const personas = cuantos === 1 ? 'Asiste 1 persona' : `Asistimos ${cuantos} personas`;
+    const mensaje = `¡Hola! Soy ${nombre} y confirmo para el ${formulario.dataset.titulo}. ${personas}.`;
+    window.location.href = `https://wa.me/${formulario.dataset.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+  });
+</script>

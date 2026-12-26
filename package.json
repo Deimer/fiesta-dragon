@@ -1,0 +1,21 @@
+{
+  "name": "fiesta-dragon",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^6.0.0",
+    "@fontsource/dela-gothic-one": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "opentype.js": "^2.0.2",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "wawoff2": "^2.0.1"
+  }
+}
