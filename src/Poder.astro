@@ -1,0 +1,83 @@
+---
+import normal from './assets/ninos/noah.webp?url';
+import dorado from './assets/ninos/dorado.webp?url';
+import { fondoEscena } from './ilustraciones/escena';
+---
+<div id="poder" class="relative mx-auto mt-2 max-w-xl text-center">
+  <svg class="w-full" viewBox="0 0 1000 800" aria-hidden="true">
+    <defs>
+      <radialGradient id="ki">
+        <stop stop-color="#fff"/>
+        <stop offset=".69" stop-color="#ffe732"/>
+        <stop offset="1" stop-color="#ff9500" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <Fragment set:html={fondoEscena} />
+    <ellipse class="aura" cx="500" cy="402" rx="500" ry="398" fill="url(#ki)"/>
+    <image class="normal" href={normal} x="88" width="824" height="824"/>
+    <image class="dorado" href={dorado} x="88" width="824" height="824"/>
+    <g class="rayos" stroke-linejoin="round">
+      {[false,true].map(invertir => (
+        <g transform={invertir ? 'translate(1000 0) scale(-1 1)' : undefined}>
+          <path d="M135 95L40 276L110 242L44 406L145 198L78 228Z M123 540L52 662L116 626L91 732L158 593L91 625Z" fill="#fff" stroke="#28bfff" stroke-width="6"/>
+          <path d="M83 68l9 34 29 8-29 8-9 34-9-34-29-8 29-8Z" fill="#fff" stroke="#ffad00" stroke-width="5"/>
+        </g>
+      ))}
+    </g>
+  </svg>
+  <button type="button" class="boton" hidden>
+    <span class="flex justify-between"><span>Nivel de poder</span><span aria-hidden="true" id="nivel">5</span></span>
+    <span class="barra"><span></span></span>
+    <span id="accion" aria-live="polite">⚡ Cargar poder</span>
+  </button>
+</div>
+<style>
+  button[hidden] { display:none }
+  button {
+    display:inline-grid; grid-template-columns:1fr; width:min(88%,340px); background:#16264f; color:white;
+    border-radius:1.3rem; padding:.65rem 1.2rem; gap:.35rem; font-size:.95rem;
+    box-shadow:0 4px #ef851a; font-variant-numeric:tabular-nums;
+  }
+  #accion { color:#ffdc48; font-size:1.15rem }
+  .barra { background:#384c78; border-radius:1rem; overflow:hidden }
+  .barra span { display:block; height:10px; width:var(--nivel,4%); background:linear-gradient(90deg,#ff6700,#ffdf22,#fff6ae) }
+  .dorado,.rayos,.activo .normal { opacity:0 }
+  .aura { opacity:var(--energia,0) }
+  .activo .dorado,.activo .rayos { opacity:1 }
+  .activo .dorado { filter:drop-shadow(0 0 13px #ffb500) }
+  @media (prefers-reduced-motion:no-preference) {
+    .activo .rayos { animation:chispa .42s ease-in-out 6 alternate }
+    .activo .aura { animation:chispa .65s ease-in-out 5 alternate }
+    @keyframes chispa { to { opacity:.45; transform:translateY(-14px) } }
+  }
+</style>
+<script>
+  const escena = document.querySelector<HTMLElement>('#poder')!;
+  const boton = escena.querySelector('button')!;
+  const nivel = escena.querySelector('#nivel')!;
+  const accion = escena.querySelector('#accion')!;
+  const formato = new Intl.NumberFormat('es-CO');
+  boton.hidden = false;
+  function actualizar(fraccion: number) {
+    escena.style.setProperty('--energia', String(fraccion));
+    escena.style.setProperty('--nivel', (4 + 96 * fraccion) + '%');
+    nivel.textContent = formato.format(Math.floor(5 + 8996 * fraccion));
+  }
+  boton.addEventListener('click', () => {
+    if (boton.getAttribute('aria-disabled') === 'true') return;
+    escena.classList.remove('activo');
+    boton.setAttribute('aria-disabled','true');
+    accion.textContent = '¡Cargando energía!';
+    const inicio = performance.now();
+    const duracion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1600;
+    function cargar() {
+      const progreso = duracion ? Math.min(1,(performance.now()-inicio)/duracion) : 1;
+      actualizar(progreso);
+      if (progreso < 1) return requestAnimationFrame(cargar);
+      escena.classList.add('activo');
+      accion.textContent = '¡Super Saiyajin! ↻ Repetir';
+      boton.removeAttribute('aria-disabled');
+    }
+    cargar();
+  });
+</script>

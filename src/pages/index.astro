@@ -4,8 +4,8 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { datos, ruta } from '../lib/fiesta';
 import { banderines, confeti, estrella } from '../ilustraciones/fiesta';
-import noah from '../assets/ninos/noah.webp?url';
-import { fondoEscena, esferasDerecha, esferasIzquierda } from '../ilustraciones/escena';
+import Poder from '../Poder.astro';
+import { esferasDerecha, esferasIzquierda } from '../ilustraciones/escena';
 
 const archivos = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.{jpg,jpeg,png,webp}', { eager: true });
 const fotos = datos.fotos.map((foto) => {
@@ -38,10 +38,7 @@ const unidades = [['dias', 'días'], ['horas', 'horas'], ['minutos', 'min'], ['s
         </div>
       </div>
 
-      <svg class="relative mx-auto mt-2 block h-auto w-full max-w-xl overflow-visible" viewBox="0 0 1000 800" aria-hidden="true">
-        <Fragment set:html={fondoEscena} />
-        <image href={noah} x="88" y="0" width="824" height="824" />
-      </svg>
+      <Poder />
 
       <div class="relative mx-auto mt-6 max-w-md px-5 text-center">
         {datos.frase && <p class="mb-6 text-lg">{datos.frase}</p>}
