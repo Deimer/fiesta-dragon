@@ -14,24 +14,6 @@ export const estrella = (cx: number, cy: number, r: number, giro = 0, dentro = 0
 export const rayo = (x: number, y: number, k = 1) =>
   `M${x + 6 * k} ${y - 24 * k}L${x - 13 * k} ${y + 4 * k}L${x - 1 * k} ${y + 4 * k}L${x - 7 * k} ${y + 24 * k}L${x + 14 * k} ${y - 6 * k}L${x + 2 * k} ${y - 6 * k}Z`;
 
-type Dibujo = 'rayo' | 'estrella' | 'brillo';
-export const globo = (x: number, y: number, r: number, c: string, dibujo: Dibujo, largo = 150) => {
-  const figura = {
-    rayo: `<path d="${rayo(x - r * 0.1, y + r * 0.1, r / 38)}" fill="${c === color.amarillo ? color.rojo : color.amarillo}"/>`,
-    estrella: `<path d="${estrella(x, y + r * 0.05, r * 0.5, 8)}" fill="${c === color.crema ? color.rojo : color.crema}"/>`,
-    brillo: '',
-  }[dibujo];
-  return `<path d="M${x} ${y + r * 1.25}q${r * 0.3} ${largo * 0.3} 0 ${largo * 0.55}t${-r * 0.1} ${largo * 0.45}" fill="none" stroke="#5B6B8C" stroke-width="3"/>
-  <path d="M${x} ${y + r * 1.14}l${-r * 0.13} ${r * 0.17}h${r * 0.26}Z" fill="${c}" stroke="${color.marino}" stroke-width="3" stroke-linejoin="round"/>
-  <ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.15}" fill="${c}" stroke="${color.marino}" stroke-width="3.5"/>
-  ${figura}<path d="M${x - r * 0.68} ${y - r * 0.2}Q${x - r * 0.6} ${y - r * 0.72} ${x - r * 0.2} ${y - r * 0.86}" fill="none" stroke="#fff" stroke-width="${r * 0.13}" stroke-linecap="round" opacity=".75"/>`;
-};
-
-export const globoEstrella = (x: number, y: number, r: number, largo = 130) =>
-  `<path d="M${x} ${y + r * 0.6}q${r * 0.3} ${largo * 0.3} 0 ${largo * 0.55}t0 ${largo * 0.45}" fill="none" stroke="#5B6B8C" stroke-width="3"/>
-  <path d="${estrella(x, y, r, -8, 0.58)}" fill="${color.amarillo}" stroke="${color.marino}" stroke-width="16" stroke-linejoin="round"/><path d="${estrella(x, y, r, -8, 0.58)}" fill="${color.amarillo}" stroke="${color.amarillo}" stroke-width="9" stroke-linejoin="round"/>
-  <path d="M${x - r * 0.3} ${y - r * 0.2}L${x - r * 0.1} ${y - r * 0.55}" stroke="#fff" stroke-width="${r * 0.13}" stroke-linecap="round" opacity=".8"/>`;
-
 export const banderines = (ancho: number, caida: number, cantidad = 9) => {
   const tonos = [color.naranja, color.azul, color.rojo, color.amarillo];
   const y = (x: number) => 4 * caida * (x / ancho) * (1 - x / ancho);
