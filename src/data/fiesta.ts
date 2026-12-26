@@ -5,6 +5,7 @@
 export const fiesta = {
   nombre: 'Noah',
   edad: 5,
+  frase: 'Se buscan guerreros valientes para una gran batalla de juegos, risas y torta.',
 
   // Hora de Colombia, formato AÑO-MES-DÍAThora:minutos (24 horas).
   inicio: '2026-12-28T17:00',
@@ -21,7 +22,7 @@ export const fiesta = {
   // Con indicativo y sin espacios ni signos, por ejemplo '573001234567'.
   whatsapp: '573218849690',
 
-  queLlevar: ['Ropa cómoda para jugar y moverse', 'Muchas ganas de celebrar'],
+  queLlevar: ['Ropa cómoda para entrenar y jugar', 'Toda tu energía de guerrero'],
 
   // Guarda las fotos en src/assets/fotos y escribe aquí el archivo y su descripción:
   // { archivo: 'foto1.jpg', descripcion: 'Noah soplando las velas' }

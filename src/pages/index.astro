@@ -3,7 +3,10 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { datos, ruta } from '../lib/fiesta';
-import { destello, dragon, rayos } from '../ilustraciones/dragon';
+import { banderines, confeti, estrella, ninoPulgar, ninoSaluda } from '../ilustraciones/fiesta';
+import rie from '../assets/ninos/rie.webp?url';
+import sonrie from '../assets/ninos/sonrie.webp?url';
+import { fondoEscena, globosDerecha, globosIzquierda } from '../ilustraciones/escena';
 
 const archivos = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.{jpg,jpeg,png,webp}', { eager: true });
 const fotos = datos.fotos.map((foto) => {
@@ -11,99 +14,107 @@ const fotos = datos.fotos.map((foto) => {
   if (!modulo) throw new Error(`No encontré la foto "${foto.archivo}" en src/assets/fotos.`);
   return { ...foto, src: modulo.default };
 });
+const [diaSemana, ...partes] = datos.dia.split(' ');
+const resto = partes.join(' ');
 const unidades = [['dias', 'días'], ['horas', 'horas'], ['minutos', 'min'], ['segundos', 'seg']];
 ---
 <Base>
   <main>
-    <section class="relative overflow-hidden bg-energia">
-      <svg class="absolute top-0 left-0 h-full w-full max-w-none md:w-[150%]" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d={rayos(500, 500, 1100)} fill="#ffee9c" />
+    <section class="relative overflow-hidden pb-12">
+      <svg class="absolute inset-0 hidden h-full w-full md:block" viewBox="0 0 1280 1360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={confeti(1280, 1360, 90, 7, [[330, 0, 950, 560], [400, 1130, 880, 1360]])} />
+      <svg class="absolute inset-0 h-full w-full md:hidden" viewBox="0 0 390 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={confeti(390, 900, 60, 21, [[40, 0, 350, 400], [15, 700, 375, 900]])} />
+      <svg class="relative mx-auto block w-[94%] max-w-3xl overflow-visible" viewBox="0 0 900 150" aria-hidden="true" set:html={banderines(900, 58)} />
+      <svg class="flota absolute top-36 -left-16 w-26 overflow-visible md:top-16 md:left-[4%] md:w-44" viewBox="0 0 230 900" aria-hidden="true" set:html={globosIzquierda} />
+      <svg class="flota flota-2 absolute top-36 -right-16 w-26 overflow-visible md:top-16 md:right-[4%] md:w-44" viewBox="0 0 230 900" aria-hidden="true" set:html={globosDerecha} />
+
+      <div class="relative mx-auto max-w-3xl px-5 text-center">
+        <h1 class="mt-3 md:mt-0">
+          <span class="invitado block">¡Estás invitado!</span>
+          <span class="mt-2 block text-lg font-bold text-naranja md:text-2xl">a la fiesta de {datos.edad} años de</span>
+          <span class="nombre entra-nombre mt-3 block">{datos.nombre}</span>
+        </h1>
+        <div class="mx-auto mt-7 grid max-w-lg grid-cols-2 items-center text-left font-bold md:text-xl">
+          <p class="pr-4 text-right leading-snug first-letter:uppercase">{diaSemana}<br />{resto}</p>
+          <p class="divisor py-1 pl-4 leading-snug">{datos.hora}<br />{datos.lugar}</p>
+        </div>
+      </div>
+
+      <svg class="relative mx-auto mt-2 block h-auto w-[112%] max-w-3xl -translate-x-[5.4%] overflow-visible md:w-full md:translate-x-0" viewBox="0 0 1000 800" aria-hidden="true">
+        <Fragment set:html={fondoEscena} />
+        <text x="500" y="330" text-anchor="middle" font-family="Lilita One" font-size={datos.edad > 9 ? 230 : 330} fill="#e4473b" stroke="#16264f" stroke-width="26" stroke-linejoin="round" paint-order="stroke">{datos.edad}</text>
+        <g transform="translate(75 122) scale(1.04)"><g class="salta-1" set:html={ninoPulgar(sonrie)} /></g>
+        <g transform="translate(517 122) scale(1.04)"><g class="salta-2" set:html={ninoSaluda(rie)} /></g>
       </svg>
-      <div class="relative mx-auto grid max-w-6xl items-center gap-2 px-5 pt-8 pb-14 md:grid-cols-2 md:gap-8 md:py-16">
-        <div class="contents md:block">
-          <h1 class="text-center text-[clamp(2.9rem,14vw,5.5rem)] md:text-left md:text-[clamp(3.5rem,7vw,6rem)]">
-            ¡{datos.nombre} cumple {datos.edad} años!
-          </h1>
-          <div class="order-last mt-4 text-center md:mt-8 md:text-left">
-            <p class="mb-5 text-2xl leading-snug font-bold">
-              <span class="inline-block first-letter:uppercase">{datos.dia}</span><br />{datos.hora}
-            </p>
-            <a class="boton bg-violeta text-white" href="#confirmar">Confirmar asistencia</a>
-          </div>
-        </div>
-        <div class="relative mx-auto aspect-square w-full max-w-[21rem] md:max-w-[33rem]" aria-hidden="true">
-          <svg class="entra-destello absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 500 500">
-            <path d={destello(250, 250, 268, 200)} fill="#fff" stroke="#1e1245" stroke-width="8" stroke-linejoin="round" />
-          </svg>
-          <svg class="entra-edad absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 500 500">
-            <text class="edad" x="165" y="365" text-anchor="middle" font-size={datos.edad > 9 ? 230 : 350} fill="#ff3d5e" stroke="#1e1245" stroke-width="10" stroke-linejoin="round">{datos.edad}</text>
-          </svg>
-          <svg class="entra-dragon absolute right-[-3%] bottom-[2%] h-auto w-[68%] overflow-visible" viewBox="0 0 440 480" set:html={dragon} />
-        </div>
+
+      <div class="relative mx-auto mt-6 max-w-md px-5 text-center">
+        {datos.frase && <p class="mb-6 text-lg">{datos.frase}</p>}
+        <a class="boton bg-amarillo text-lg" href="#confirmar">Confirmar asistencia</a>
       </div>
     </section>
 
-    <section class="border-y-[6px] border-tinta bg-violeta px-5 py-10 text-center text-white" id="cuenta" data-inicio={datos.inicioMs} data-fin={datos.finMs}>
-      <h2 class="text-3xl md:text-4xl" id="cuenta-titulo">Faltan</h2>
+    <section class="bg-marino px-5 py-10 text-center text-white" id="cuenta" data-inicio={datos.inicioMs} data-fin={datos.finMs}>
+      <h2 id="cuenta-titulo">Faltan</h2>
       <div class="mx-auto mt-5 grid max-w-2xl grid-cols-4 gap-2" id="cuenta-numeros" role="timer" aria-labelledby="cuenta-titulo">
         {unidades.map(([id, nombre]) => (
           <div>
-            <span class="block font-titulo text-[clamp(2.4rem,11vw,5rem)] leading-none text-energia tabular-nums" data-unidad={id}>--</span>
+            <span class="block font-nombre text-[clamp(3.2rem,15vw,6rem)] leading-none text-amarillo tabular-nums" data-unidad={id}>--</span>
             <span class="mt-1 block font-bold">{nombre}</span>
           </div>
         ))}
       </div>
     </section>
 
-    <section class="bg-tinta">
-      <div class="grid gap-[6px] md:grid-cols-[1.1fr_1fr]">
-        <div class="bg-turquesa px-6 py-10 md:px-12 md:py-14">
-          <h2 class="text-4xl md:text-5xl">Cuándo</h2>
-          <p class="mt-4 text-2xl leading-snug font-bold"><span class="inline-block first-letter:uppercase">{datos.dia}</span><br />{datos.hora}</p>
-          <p class="mt-6 mb-3 font-bold">Agrégalo a tu calendario</p>
-          <div class="flex flex-wrap gap-4">
-            <a class="boton bg-white" href={datos.google} target="_blank" rel="noopener noreferrer">Google Calendar</a>
-            <a class="boton bg-white" href={ruta('invitacion.ics')} download="invitacion.ics">iPhone y otros</a>
-          </div>
+    <section class="mx-auto grid max-w-5xl gap-12 px-6 py-14 md:grid-cols-2 md:gap-0 md:py-20">
+      <div class="md:pr-12">
+        <h2>Cuándo</h2>
+        <p class="mt-3 text-xl leading-snug font-bold"><span class="inline-block first-letter:uppercase">{datos.dia}</span><br />{datos.hora}</p>
+        <p class="mt-5 mb-3">Agrégalo a tu calendario</p>
+        <div class="flex flex-wrap gap-3">
+          <a class="boton bg-white" href={datos.google} target="_blank" rel="noopener noreferrer">Google Calendar</a>
+          <a class="boton bg-white" href={ruta('invitacion.ics')} download="invitacion.ics">iPhone y otros</a>
         </div>
-        <div class="bg-cielo px-6 py-10 md:px-12 md:py-14">
-          <h2 class="text-4xl md:text-5xl">Dónde</h2>
-          <p class="mt-4 text-2xl leading-snug font-bold">{datos.lugar}</p>
-          {datos.notaLugar && <p class="mt-2 max-w-sm">{datos.notaLugar}</p>}
-          {datos.mapa && <a class="boton mt-6 bg-energia" href={datos.mapa} target="_blank" rel="noopener noreferrer">Cómo llegar</a>}
-        </div>
-        {datos.queLlevar.length > 0 && (
-          <div class="bg-white px-6 py-10 md:col-span-2 md:px-12 md:py-14">
-            <h2 class="text-4xl md:text-5xl">Qué llevar</h2>
-            <ul class="mt-5 grid gap-3 text-xl md:grid-cols-2">
-              {datos.queLlevar.map((cosa) => (
-                <li class="flex items-start gap-3">
-                  <svg class="mt-0.5 h-7 w-7 shrink-0" viewBox="0 0 100 100" aria-hidden="true">
-                    <path d={destello(50, 50, 48, 26, 8)} fill="#ff3d5e" stroke="#1e1245" stroke-width="7" stroke-linejoin="round" />
-                  </svg>
-                  {cosa}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+      </div>
+      <div class="md:divisor md:pl-12">
+        <h2>Dónde</h2>
+        <p class="mt-3 text-xl leading-snug font-bold">{datos.lugar}</p>
+        {datos.notaLugar && <p class="mt-2 max-w-sm">{datos.notaLugar}</p>}
+        {datos.mapa && <a class="boton mt-5 bg-amarillo" href={datos.mapa} target="_blank" rel="noopener noreferrer">Cómo llegar</a>}
       </div>
     </section>
 
+    {datos.queLlevar.length > 0 && (
+      <section class="bg-[#ffe9a6] px-6 py-14">
+        <div class="mx-auto max-w-5xl">
+          <h2>Qué llevar</h2>
+          <ul class="mt-5 grid gap-3 text-lg md:grid-cols-2">
+            {datos.queLlevar.map((cosa) => (
+              <li class="flex items-start gap-3">
+                <svg class="h-7 w-7 shrink-0" viewBox="0 0 100 100" aria-hidden="true">
+                  <path d={estrella(50, 52, 44)} fill="#e4473b" stroke="#16264f" stroke-width="7" stroke-linejoin="round" />
+                </svg>
+                {cosa}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
     {fotos.length > 0 && (
-      <section class="border-t-[6px] border-tinta bg-tinta">
-        <h2 class="bg-cielo px-6 py-8 text-4xl md:px-12">Fotos</h2>
-        <div class="mt-[6px] grid grid-cols-2 gap-[6px] md:grid-cols-3">
+      <section class="mx-auto max-w-5xl px-6 py-14">
+        <h2>Fotos</h2>
+        <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3">
           {fotos.map((foto) => (
-            <Image class="aspect-square w-full object-cover" src={foto.src} alt={foto.descripcion} width={800} height={800} fit="cover" widths={[400, 800]} sizes="(min-width: 768px) 33vw, 50vw" />
+            <Image class="aspect-square w-full rounded-2xl object-cover" src={foto.src} alt={foto.descripcion} width={800} height={800} fit="cover" widths={[400, 800]} sizes="(min-width: 768px) 33vw, 50vw" />
           ))}
         </div>
       </section>
     )}
 
-    <section class="border-t-[6px] border-tinta bg-energia px-5 py-12 md:py-16" id="confirmar">
-      <form class="mx-auto max-w-lg" id="formulario" data-whatsapp={datos.whatsapp} data-titulo={datos.titulo}>
-        <h2 class="text-4xl md:text-5xl">¿Vienes a la fiesta?</h2>
+    <section class="relative overflow-hidden px-5 py-14 md:py-20" id="confirmar">
+      <svg class="absolute inset-0 h-full w-full" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={confeti(1200, 900, 34, 99)} />
+      <form class="relative mx-auto max-w-lg rounded-3xl border-[3px] border-marino bg-crema p-6 md:p-9" id="formulario" data-whatsapp={datos.whatsapp} data-titulo={datos.titulo}>
+        <h2>¿Vienes a celebrar?</h2>
         <p class="mt-3 mb-6">
           {datos.limite && <strong>Confirma hasta el {datos.limite}. </strong>}
           Escribe tus datos y se abrirá WhatsApp con el mensaje listo para enviar.

@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
-import titular from '@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2?url';
-import negrita from '@fontsource/baloo-2/files/baloo-2-latin-700-normal.woff2?url';
+import titular from '@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2?url';
+import pincel from '@fontsource/caveat-brush/files/caveat-brush-latin-400-normal.woff2?url';
+import negrita from '@fontsource/poppins/files/poppins-latin-700-normal.woff2?url';
 import { datos, ruta } from '../lib/fiesta';
 
 const titulo = `¡${datos.nombre} cumple ${datos.edad} años!`;
@@ -18,8 +19,8 @@ const imagen = new URL(ruta('og.jpg'), Astro.site).href;
     <meta name="description" content={descripcion} />
     <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#ffd62e" />
-    {[titular, negrita].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <meta name="theme-color" content="#fff8e3" />
+    {[titular, pincel, negrita].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <link rel="icon" type="image/svg+xml" href={ruta('favicon.svg')} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
@@ -30,7 +31,7 @@ const imagen = new URL(ruta('og.jpg'), Astro.site).href;
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`Un dragoncito luchador junto a un número ${datos.edad} gigante`} />
+    <meta property="og:image:alt" content={`Dos niños con gorro de fiesta, globos y un número ${datos.edad} gigante`} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body><slot /></body>

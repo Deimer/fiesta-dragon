@@ -4,7 +4,8 @@ import opentype from 'opentype.js';
 import sharp from 'sharp';
 import wawoff2 from 'wawoff2';
 import { datos } from '../lib/fiesta';
-import { destello, dragon, rayos } from '../ilustraciones/dragon';
+import { banderines, color, confeti } from '../ilustraciones/fiesta';
+import { fondoEscena, ninos } from '../ilustraciones/escena';
 
 const require = createRequire(`${process.cwd()}/package.json`);
 
@@ -13,27 +14,33 @@ const fuente = async (archivo: string) => {
   return opentype.parse(new Uint8Array(ttf).buffer);
 };
 
-export const GET = async () => {
-  const titulo = await fuente('@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2');
-  const cuerpo = await fuente('@fontsource/baloo-2/files/baloo-2-latin-700-normal.woff2');
+const cara = async (archivo: string) =>
+  `data:image/png;base64,${(await sharp(`src/assets/ninos/${archivo}`).png().toBuffer()).toString('base64')}`;
 
-  const trazo = (f: any, texto: string, x: number, y: number, ideal: number, ancho = Infinity) => {
-    const tam = Math.min(ideal, (ideal * ancho) / f.getAdvanceWidth(texto, ideal));
-    return f.getPath(texto, x, y, tam).toPathData(1);
+export const GET = async () => {
+  const pincel = await fuente('@fontsource/caveat-brush/files/caveat-brush-latin-400-normal.woff2');
+  const nombre = await fuente('@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2');
+  const cuerpo = await fuente('@fontsource/poppins/files/poppins-latin-700-normal.woff2');
+
+  const texto = (f: any, valor: string, centro: number, y: number, ideal: number, ancho: number) => {
+    const tam = Math.min(ideal, (ideal * ancho) / f.getAdvanceWidth(valor, ideal));
+    return f.getPath(valor, centro - f.getAdvanceWidth(valor, tam) / 2, y, tam).toPathData(1);
   };
-  const edad = trazo(titulo, String(datos.edad), 660, 470, 400, 340);
+  const saludo = texto(pincel, '¡Estás invitado!', 290, 215, 96, 500);
+  const fecha = `${datos.dia[0].toUpperCase()}${datos.dia.slice(1)}`;
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-    <rect width="1200" height="630" fill="#FFD62E"/>
-    <path d="${rayos(885, 315, 1300)}" fill="#FFEE9C"/>
-    <path d="${destello(885, 315, 305, 225)}" fill="#fff" stroke="#1E1245" stroke-width="10" stroke-linejoin="round"/>
-    <path d="${edad}" fill="#FF3D5E" stroke="#1E1245" stroke-width="11" stroke-linejoin="round" paint-order="stroke"/>
-    <g transform="translate(805 185) scale(.84)">${dragon}</g>
-    <g fill="#1E1245">
-      <path d="${trazo(titulo, `¡${datos.nombre}`, 60, 190, 120, 470)}"/>
-      <path d="${trazo(titulo, 'cumple', 60, 310, 100, 470)}"/>
-      <path d="${trazo(titulo, `${datos.edad} años!`, 60, 425, 100, 470)}"/>
-      <path d="${trazo(cuerpo, `${datos.dia[0].toUpperCase()}${datos.dia.slice(1)}, ${datos.hora}`, 62, 535, 42, 500)}"/>
+    <rect width="1200" height="630" fill="${color.crema}"/>
+    ${confeti(1200, 630, 60, 7, [[25, 100, 560, 600]])}
+    <g transform="translate(100 -14)">${banderines(1000, 44, 11)}</g>
+    <path transform="translate(4 4)" d="${saludo}" fill="#F7B27C"/><path d="${saludo}" fill="${color.marino}"/>
+    <path d="${texto(cuerpo, `a la fiesta de ${datos.edad} años de`, 290, 268, 34, 480)}" fill="#BF440F"/>
+    <path transform="rotate(-3 290 400)" d="${texto(nombre, datos.nombre, 290, 445, 200, 480)}" fill="${color.amarillo}" stroke="${color.marino}" stroke-width="22" stroke-linejoin="round" paint-order="stroke"/>
+    <path d="${texto(cuerpo, fecha, 290, 528, 36, 490)}${texto(cuerpo, datos.hora, 290, 576, 36, 490)}" fill="${color.marino}"/>
+    <g transform="translate(555 118) scale(.63)">
+      ${fondoEscena}
+      <path d="${texto(nombre, String(datos.edad), 500, 330, 330, 300)}" fill="${color.rojo}" stroke="${color.marino}" stroke-width="26" stroke-linejoin="round" paint-order="stroke"/>
+      ${ninos(await cara('sonrie.webp'), await cara('rie.webp'))}
     </g>
   </svg>`;
   const imagen = await sharp(Buffer.from(svg)).jpeg({ quality: 86 }).toBuffer();
